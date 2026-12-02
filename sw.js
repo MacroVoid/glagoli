@@ -1,6 +1,6 @@
 
 const prefix = "irregular-verbs:" + self.registration.scope + ":";
-const cacheName = prefix + "aad340ec3086";
+const cacheName = prefix + "26c6015de619";
 const assets = ["index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"].map(path => new URL(path, self.registration.scope).href);
 const home = assets[0];
 
