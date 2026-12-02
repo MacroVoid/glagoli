@@ -9,92 +9,109 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <title>Неправильные глаголы</title>
 <style>
-:root{color-scheme:light;--ink:#142234;--muted:#4d5f73;--line:#d9e3ed;--accent:#134fa7;--paper:#fff;--wash:#f4f7fb}
+:root{color-scheme:light;--ink:#152437;--muted:#495e74;--line:#d8e3ef;--accent:#154fa5;--paper:#fff;--wash:#eff4fa;--soft:#eaf2ff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.5 "Segoe UI",system-ui,sans-serif}
-main{max-width:960px;margin:auto;padding:40px 24px}
-h1{font-size:clamp(2rem,5vw,3.55rem);line-height:1.05;letter-spacing:-.055em;margin:0 0 14px}
-h2{margin:0;font-size:1.15rem}
-p{margin:0}
-header>p,.note,small{color:var(--muted)}
-section{margin-top:24px}
-.toolbar,.actions,.nav,.settings{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.toolbar{margin:26px 0 14px}
-.settings{justify-content:space-between}
+body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:740px;margin:auto;padding:32px max(20px,env(safe-area-inset-right)) calc(38px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+main[data-mode=cards]{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(1.5rem,4.5vw,2.7rem);line-height:1.1;letter-spacing:-.04em;margin:0}
+h2,p{margin:0}
 button,input,select{font:inherit;color:inherit}
-button,input,select{border:1px solid var(--line);border-radius:10px;background:white;padding:8px 12px}
-button{cursor:pointer;font-weight:600}
+button,input[type=search],select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:7px 12px}
+button{cursor:pointer;font-weight:650}
 button:hover{border-color:var(--accent)}
-button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}
-:focus-visible{outline:3px solid #528ded;outline-offset:3px}
-button:disabled{opacity:.48;cursor:default}
-input[type=search]{flex:1;min-width:180px}
-label{display:inline-flex;gap:6px;align-items:center}
-input[type=checkbox]{accent-color:var(--accent)}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 28px #193b6310}
-.top{display:flex;align-items:start;justify-content:space-between;gap:12px}
-.top h2{font-size:1.4rem;overflow-wrap:anywhere}
-.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
-.form{border:1px solid var(--line);border-radius:14px;background:var(--wash);padding:13px;display:grid;gap:7px;align-content:start}
-.form strong{font-size:clamp(1.2rem,3vw,1.9rem);line-height:1.1;overflow-wrap:anywhere}
-.form .reveal{text-align:left}
-.form button{justify-self:start}
-.ipa{color:var(--muted);overflow-wrap:anywhere}
-.nav{justify-content:space-between;margin-top:15px}
-.study{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}
-.study button{font-size:.92rem}
-.study button[data-state="learned"][aria-pressed=true]{background:#17634b;border-color:#17634b}
-.study button[data-state="partial"][aria-pressed=true]{background:#805400;border-color:#805400}
-.study button[data-state="unlearned"][aria-pressed=true]{background:#903a30;border-color:#903a30}
-.progress{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 0;color:var(--muted)}
-progress{height:10px;width:min(220px,100%);accent-color:#17634b}
-.top button{flex-shrink:0}
-.note{margin-top:18px;font-size:.88rem}
-.list{display:grid;gap:10px}
-.list .forms{margin-bottom:14px}
+button[aria-pressed=true],.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+:focus-visible{outline:3px solid #528ded;outline-offset:2px}
+button:disabled{opacity:.46;cursor:default}
+label{display:flex;gap:8px;align-items:center}
+input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px;margin:0}
+.progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin:12px 0 17px;font-size:.88rem;color:var(--muted)}
+progress{width:100%;height:7px;appearance:none;border:0;border-radius:12px;background:#dbe5f1;overflow:hidden}
+progress::-webkit-progress-bar{background:#dbe5f1;border-radius:12px}
+progress::-webkit-progress-value{background:#17634b;border-radius:12px}
+progress::-moz-progress-bar{background:#17634b;border-radius:12px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.modes{display:inline-grid;grid-template-columns:repeat(2,auto);background:#e2eaf5;border-radius:12px;padding:3px;gap:3px}
+.modes button{background:transparent;border-color:transparent;color:var(--muted)}
+.modes button[aria-pressed=true]{color:var(--accent);background:var(--paper);box-shadow:0 1px 3px #193b631c}
+#shuffle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding-inline:10px}
+#shuffle span:first-child{font-size:1.2rem}
+.filters{margin:9px 0 12px}
+summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650;color:var(--accent)}
+.filters[open]{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 12px 12px}
+.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:5px}
+.settings .field{display:grid;gap:4px;min-width:0;font-size:.88rem;color:var(--muted)}
+.settings .field select{width:100%;min-width:0;color:var(--ink)}
+.settings .check{min-height:44px}
+#search{width:100%;min-width:0;font-size:16px}
+#resetFilters{margin-top:9px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 18px #193b6310}
+.top{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.top h2{font-size:1.4rem;line-height:1.15;overflow-wrap:anywhere}
+.star,.clip{width:44px;min-width:44px;padding:0;font-size:1.2rem;flex-shrink:0}
+.star{color:var(--accent)}
+.star[aria-pressed=true]{background:#fff2d3;color:#784800;border-color:#e9cc83}
+.forms{display:grid;gap:5px;margin:10px 0}
+.form{display:grid;grid-template-columns:2.35rem minmax(0,1fr) 44px;gap:8px;align-items:center;padding:4px 6px 4px 9px;background:var(--wash);border-radius:11px;min-height:56px}
+.form small{font-size:.85rem;font-weight:700;color:var(--muted)}
+.form strong,.form .reveal[aria-expanded=true]{font-size:1.15rem;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.form .reveal{border:0;background:transparent;color:var(--accent);text-align:left;padding:4px 0;min-height:44px}
+.form .reveal[aria-expanded=true]{color:var(--ink);min-height:36px}
+.form .content{display:grid;align-content:center;min-width:0}
+.ipa{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}
+.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.study{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.study button{font-size:.9rem;line-height:1.15;padding-inline:4px}
+.study button[data-state=learned][aria-pressed=true]{background:#17634b;border-color:#17634b}
+.study button[data-state=partial][aria-pressed=true]{background:#805400;border-color:#805400}
+.study button[data-state=unlearned][aria-pressed=true]{background:#903a30;border-color:#903a30}
+.nav-shell{position:fixed;z-index:2;inset:auto 0 0;background:var(--paper);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));box-shadow:0 -4px 16px #193b6310}
+.nav{max-width:700px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.nav span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.note{color:var(--muted);margin-top:12px;font-size:.88rem}
+.note:empty{display:none}
+.list{display:grid;gap:10px;margin-top:12px}
 [hidden]{display:none!important}
-@media(max-width:570px){main{padding:26px 12px}.panel{padding:14px}.form{padding:8px}.forms{gap:5px}.form button{font-size:.82rem;padding:6px}.form small{font-size:.77rem}.top h2{font-size:1.12rem}}
+@media(max-width:570px){
+ main{padding-top:calc(14px + env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+ .panel{padding:11px}
+ .top h2{font-size:1.2rem}
+ .modes button,#shuffle{padding-inline:7px;font-size:.92rem}
+ .card-actions button{font-size:.9rem;padding-inline:4px}
+ .keyboard-note{display:none}
+}
 
-main{padding-left:max(24px, env(safe-area-inset-left));padding-right:max(24px, env(safe-area-inset-right));padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .installation{margin-top:22px}
 .installation summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;font-weight:600;color:var(--accent)}
 .installation p{margin:8px 0}
-@media(max-width:570px){
-  main{padding-top:calc(20px + env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
-  button,input[type=search],select{min-height:44px}
-  input[type=search]{flex-basis:100%}
-  .settings{justify-content:start;gap:6px 14px}
-  .settings label{min-height:44px}
-  .settings input[type=checkbox]{width:20px;height:20px}
-  .forms{margin:14px 0}
-  .form button{width:100%}
-  .study{gap:7px}
-  .study button{flex:1;padding:6px}
-  .actions .primary{flex:1}
-  .nav button{min-width:88px}
-}
 @media(display-mode:standalone){.installation{display:none}}
 </style>
 </head>
 <body>
-<main>
-<header><h1>Неправильные глаголы</h1><p>52 глагола из вашего PDF с произношением из приложенной записи.</p></header>
+<main data-mode="cards">
+<header><h1>Неправильные глаголы</h1></header>
 <div class="progress"><progress id="progress" max="52" value="0" aria-label="Выучено глаголов"></progress><span id="progressText" aria-live="polite"></span></div>
-<div class="toolbar" aria-label="Режим и поиск">
-<button id="cards" aria-pressed="true">Карточки</button><button id="list" aria-pressed="false">Список</button><button id="shuffle" aria-pressed="false">Случайный порядок</button>
+<div class="toolbar"><div class="modes" role="group" aria-label="Режим тренировки">
+<button id="cards" aria-pressed="true">Карточки</button><button id="list" aria-pressed="false">Список</button></div>
+<button id="shuffle" aria-pressed="false" aria-label="Случайный порядок"><span aria-hidden="true">⤨</span><span>Случайно</span></button>
+</div>
+<details class="filters" id="filters">
+<summary id="filterSummary">Поиск и фильтры</summary>
 <input id="search" type="search" placeholder="Поиск по слову или переводу" aria-label="Поиск по слову или переводу">
-</div>
 <div class="settings">
-<label>Группа <select id="group"><option value="all">Все формы</option><option value="same">V1 = V2 = V3</option><option value="tail">V2 = V3</option><option value="outer">V1 = V3</option><option value="other">Остальные</option></select></label>
-<label>Статус <select id="status"><option value="all">Любой</option><option value="review">На повторение</option><option value="unlearned">Не выучил</option><option value="partial">Не до конца</option><option value="learned">Выучил</option><option value="new">Без оценки</option></select></label>
-<label><input type="checkbox" id="favoritesOnly"> Избранное</label>
-<label><input type="checkbox" id="phonetics" checked> Транскрипция</label>
-<label>Скорость <select id="rate"><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option></select></label>
+<label class="field">Группа <select id="group"><option value="all">Все формы</option><option value="same">V1 = V2 = V3</option><option value="tail">V2 = V3</option><option value="outer">V1 = V3</option><option value="other">Остальные</option></select></label>
+<label class="field">Статус <select id="status"><option value="all">Любой</option><option value="review">На повторение</option><option value="unlearned">Не выучил</option><option value="partial">Не до конца</option><option value="learned">Выучил</option><option value="new">Без оценки</option></select></label>
+<label class="check"><input type="checkbox" id="favoritesOnly"> Избранное</label>
+<label class="check"><input type="checkbox" id="phonetics" checked> Транскрипция</label>
+<label class="field">Скорость <select id="rate"><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.15">1,15×</option></select></label>
 </div>
+<button id="resetFilters" type="button" hidden>Сбросить фильтры</button>
+</details>
 <section id="workspace" aria-label="Упражнение"></section>
 <p id="storageStatus" class="note" role="status"></p>
 <p id="audioStatus" class="note" role="status"></p>
-<p class="note">В карточках пробел открывает или скрывает V2 и V3. Клавиши ← и → переключают глаголы. Транскрипция приведена в записи PDF.</p>
+<p class="note keyboard-note">В карточках пробел открывает или скрывает V2 и V3. Клавиши ← и → переключают глаголы. Транскрипция приведена в записи PDF.</p>
 <details class="installation" id="installation">
 <summary>Установить на телефон</summary>
 <button type="button" id="installApp" hidden>Установить приложение</button>
@@ -110,7 +127,7 @@ const verbs = [{"key": "be", "forms": ["be", "was / were", "been"], "ipa": ["[b�
 const byId = id => document.getElementById(id);
 const workspace = byId("workspace");
 const source = byId("source");
-const labels = ["V1 · Infinitive","V2 · Past Simple","V3 · Past Participle"];
+const labels = ["Infinitive","Past Simple","Past Participle"];
 const storageKey = "irregular-verbs-file14-study";
 const statusLabels = { unlearned: "Не выучил", partial: "Не до конца", learned: "Выучил" };
 let favorites = new Set();
@@ -233,31 +250,34 @@ function panel(verb) {
   const article = element("article","","panel");
   const top = element("div","","top");
   const heading = element("h2",verb.translation);
-  const mark = button("☆ В избранное", () => {
+  const mark = button("☆", () => {
     if (favorites.has(verb.key)) favorites.delete(verb.key);
     else favorites.add(verb.key);
     saveProgress();
     updateFavorite();
     if (byId("favoritesOnly").checked) applyFilter({ keepPosition: true });
-  });
+  },"star");
   function updateFavorite() {
     const favorite = favorites.has(verb.key);
-    mark.textContent = favorite ? "★ В избранном" : "☆ В избранное";
+    mark.textContent = favorite ? "★" : "☆";
     mark.setAttribute("aria-pressed",favorite);
     mark.setAttribute("aria-label",favorite ? "Убрать из избранного" : "Добавить в избранное");
   }
   updateFavorite();
   top.append(heading,mark);
   const forms = element("div","","forms");
-  const actions = element("div","","actions");
+  const actions = element("div","","actions card-actions");
   const toggle = button("",() => { toggleForms(verb); drawForms(); },"primary");
   function drawForms(focusIndex) {
     forms.replaceChildren();
     const view = visibility(verb);
     verb.forms.forEach((form,i) => {
       const box = element("div","","form");
-      box.append(element("small",labels[i]));
-      if (i === 0) box.append(element("strong",form));
+      const label = element("small","V" + (i+1));
+      label.title = labels[i];
+      box.append(label);
+      const content = element("div","","content");
+      if (i === 0) content.append(element("strong",form));
       else {
         const reveal = button(view[i] ? form : "Открыть", () => {
           shown.set(verb.key,view.map((value,n) => n === i ? !value : value));
@@ -265,17 +285,19 @@ function panel(verb) {
         },"reveal");
         reveal.setAttribute("aria-label", (view[i] ? "Скрыть " + form : "Открыть форму") + " V" + (i+1));
         reveal.setAttribute("aria-expanded",view[i]);
-        box.append(reveal);
+        content.append(reveal);
         if (focusIndex === i) requestAnimationFrame(() => reveal.focus());
       }
-      if (view[i] && byId("phonetics").checked) box.append(element("span",verb.ipa[i],"ipa"));
-      box.append(sound("▶ V"+(i+1),verb.clips[i],"Прослушать V"+(i+1)));
+      if (view[i] && byId("phonetics").checked) content.append(element("span",verb.ipa[i],"ipa"));
+      const clip = sound("▶",verb.clips[i],"Прослушать V"+(i+1));
+      clip.className = "clip";
+      box.append(content,clip);
       forms.append(box);
     });
     toggle.textContent = view[1] && view[2] ? "Скрыть V2 и V3" : "Показать V2 и V3";
   }
   drawForms();
-  actions.append(toggle,sound("▶ Вся тройка",[verb.clips[0][0],verb.clips[2][1]],"Прослушать все три формы"));
+  actions.append(toggle,sound("▶ Все формы",[verb.clips[0][0],verb.clips[2][1]],"Прослушать все три формы"));
   const study = element("div","","study");
   study.setAttribute("role","group");
   study.setAttribute("aria-label","Статус изучения");
@@ -297,10 +319,14 @@ function panel(verb) {
   article.append(top,forms,actions,study);
   return article;
 }
-function jump(next) {
+function jump(next, focus = "") {
   if (next < 0 || next >= filtered.length || next === index) return;
   index = next;
   render();
+  if (focus) {
+    const target = byId(focus);
+    (target?.disabled ? byId(focus === "nextCard" ? "prevCard" : "nextCard") : target)?.focus({preventScroll:true});
+  }
 }
 function render() {
   stopAudio();
@@ -325,21 +351,26 @@ function render() {
   }
   workspace.append(panel(filtered[index]));
   const nav = element("div","","nav");
-  const prev = button("Назад",() => jump(index-1));
-  const next = button("Дальше",() => jump(index+1));
+  const prev = button("Назад",() => jump(index-1,"prevCard"));
+  prev.id = "prevCard";
   prev.disabled = index === 0;
-  next.disabled = index === filtered.length-1;
+  const last = index === filtered.length-1;
+  const next = shuffled && last
+    ? button("Перемешать", () => {
+        order = shuffleVerbs();
+        shown.clear();
+        applyFilter();
+        byId("nextCard")?.focus({preventScroll:true});
+      },"primary")
+    : button("Дальше",() => jump(index+1,"nextCard"),"primary");
+  next.id = "nextCard";
+  next.disabled = last && !shuffled;
   const count = element("span",(index+1) + " / " + filtered.length);
   count.setAttribute("aria-live","polite");
   nav.append(prev,count,next);
-  if (shuffled && next.disabled) {
-    nav.append(button("Перемешать заново", () => {
-      order = shuffleVerbs();
-      shown.clear();
-      applyFilter();
-    }));
-  }
-  workspace.append(nav);
+  const shell = element("div","","nav-shell");
+  shell.append(nav);
+  workspace.append(shell);
 }
 function applyFilter({ keepPosition = false } = {}) {
   const currentKey = filtered[index]?.key;
@@ -347,6 +378,9 @@ function applyFilter({ keepPosition = false } = {}) {
   const group = byId("group").value;
   const status = byId("status").value;
   const favoritesOnly = byId("favoritesOnly").checked;
+  const activeCount = Number(Boolean(q)) + Number(group !== "all") + Number(status !== "all") + Number(favoritesOnly);
+  byId("filterSummary").textContent = activeCount ? "Поиск и фильтры (" + activeCount + ")" : "Поиск и фильтры";
+  byId("resetFilters").hidden = !activeCount;
   filtered = order.filter(v => {
     const current = statuses[v.key] || "new";
     return (group === "all" || category(v.forms) === group) &&
@@ -361,9 +395,18 @@ function applyFilter({ keepPosition = false } = {}) {
 for (const id of ["cards","list"]) byId(id).onclick = () => {
   if (mode === id) return;
   mode = id;
+  document.querySelector("main").dataset.mode = mode;
   shown = new Map();
   for (const tab of ["cards","list"]) byId(tab).setAttribute("aria-pressed",tab === mode);
   applyFilter();
+};
+byId("resetFilters").onclick = () => {
+  byId("search").value = "";
+  byId("group").value = "all";
+  byId("status").value = "all";
+  byId("favoritesOnly").checked = false;
+  applyFilter();
+  byId("filterSummary").focus();
 };
 byId("search").oninput = applyFilter;
 byId("group").onchange = applyFilter;
